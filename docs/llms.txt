@@ -1,0 +1,28 @@
+# AutoActivator
+
+> A shell hook that activates your Python virtual environment the moment you `cd` in, and deactivates it when you leave.
+
+AutoActivator scans the current directory (and upward to your home directory) for a venv on every `cd`. If it finds one, it activates it; when you leave the project tree, it deactivates it. No configuration files, no per-project setup. Found venvs are cached per directory, so repeated visits cost nothing — directories without one are re-checked each visit, so a venv you create later is picked up immediately. If you activate a venv by hand, AutoActivator leaves it alone until you `deactivate`.
+
+## Install
+
+```
+curl -sSL https://autoactivator.aymenkrifa.com/setup.sh | bash
+```
+
+No arguments needed — the installer detects your shell from `$SHELL` and wires up the matching rc file. Pass `zsh`, `bash`, or both explicitly to control which one gets the hook. Requires bash or zsh on Linux or macOS; no Python needed to install it.
+
+## Supported venv layouts
+
+Finds any venv living inside the project tree: `python -m venv`, `virtualenv`, `uv venv`, `pyenv` + `python -m venv`, `poetry` (with `virtualenvs.in-project = true`), `pipenv` (with `PIPENV_VENV_IN_PROJECT=1`), or a custom-named directory via `$AUTOACTIVATOR_VENV_NAME`. Does not find venvs stored outside the project tree — poetry's default location, pipenv's default, the pyenv-virtualenv plugin, hatch, or conda/anaconda environments.
+
+## Commands
+
+- `autoactivator update` — pulls the latest changes and re-sources the hook in the current shell
+- `autoactivator uninstall` — removes the AutoActivator block from `~/.bashrc`/`~/.zshrc`, backing each file up first; add `--purge` to also delete `~/.autoactivator`
+
+## Links
+
+- Docs: https://autoactivator.aymenkrifa.com
+- GitHub: https://github.com/aymenkrifa/autoactivator
+- Author: https://aymenkrifa.com
